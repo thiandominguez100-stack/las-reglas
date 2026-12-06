@@ -92,7 +92,6 @@ function addTextElement(parent, tagName, className, text) {
   return node;
 }
 
-
 const COVERAGE_CORPORA = [
   ["statutes","Leyes"],["constitutions","Constitución"],["regulations","Reglamentos"],
   ["court_rules","Tribunales"],["ag_opinion","Opiniones AG"],["guidance","Guías"]
@@ -119,7 +118,7 @@ function renderCoverage() {
         button.type = "button";
         button.className = "coverage-cell";
         button.textContent = "Archivo";
-        button.title = "Hay un archivo para " + name + " · " + label + ". Esto no prueba que el corpus sea completo.";
+        button.title = "Abrir textos de " + name + " · " + label;
         button.dataset.state = code.toLowerCase();
         button.dataset.corpus = corpus;
         cell.append(button);
@@ -331,6 +330,18 @@ async function runSearch(reset = true) {
     nextButton.disabled = false;
   }
 }
+
+$("law-coverage-body").addEventListener("click", event => {
+  const button = event.target.closest("button.coverage-cell");
+  if (!button) return;
+  stateSelect.value = button.dataset.state;
+  corpusSelect.value = button.dataset.corpus;
+  queryInput.value = "";
+  currentOffset = 0;
+  const resultsHeading = document.querySelector(".law-results-head");
+  resultsHeading?.scrollIntoView({ behavior: "smooth", block: "start" });
+  runSearch(true);
+});
 
 searchButton.addEventListener("click", () => runSearch(true));
 allButton.addEventListener("click", () => {
