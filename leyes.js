@@ -1,4 +1,4 @@
-import * as duckdb from "https://cdn.jsdelivr.net/npm/+duckdb/duckdb-wasm@1.31.0/+esm";
+import * as duckdb from "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.31.0/+esm";
 
 const MANIFEST_URL = "https://oss-data-us.vaquill.ai/index.json";
 const PAGE_SIZE = 20;
@@ -135,13 +135,15 @@ function renderCoverage() {
     summary.append(tag);
   }
 }
-\nasync function loadManifest() {
+
+async function loadManifest() {
   const response = await fetch(MANIFEST_URL, { cache: "no-store" });
   if (!response.ok) throw new Error("No se pudo leer el índice de datos (" + response.status + ").");
   manifest = await response.json();
   if (!manifest || !Array.isArray(manifest.files)) throw new Error("El catálogo recibido no tiene el formato esperado.");
   const date = manifest.snapshot_date || "fecha no indicada";
   const count = manifest.parquet_files || manifest.files.length;
+  renderCoverage();
   setStatus("Catálogo de datos listo: " + count + " archivos; versión " + (manifest.version || "no indicada") + "; corte " + date + ". Elegí una categoría y buscá una disposición.", "ok");
 }
 
@@ -356,9 +358,13 @@ statusSelect.addEventListener("change", () => {
 });
 
 (async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const policeMode = params.get("topic") === "police";
+  if (policeMode) queryInput.value = "police";
   try {
     await loadManifest();
-    $("law-search-button").disabled = false;\n    if (policeMode) runSearch(true);
+    $("law-search-button").disabled = false;
+    if (policeMode) runSearch(true);
   } catch (error) {
     console.error(error);
     setStatus("No se pudo cargar el catálogo de documentos. " + (error?.message || String(error)) + " El lector necesita acceso al índice de datos para conocer qué archivos están disponibles.", "error");
