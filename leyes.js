@@ -196,7 +196,7 @@ async function prepareSelectedFile() {
   }
 
   if (lastFileKey !== key) {
-    const schemaTable = await connection.query("DESCRIBE SELECT * FROM '" + localName + "'");
+    const schemaTable = await connection.query("DESCRIBE SELECT * FROM read_parquet('" + localName + "')");
     currentColumns = resultRows(schemaTable).map(row => row.column_name).filter(Boolean);
     lastFileKey = key;
     currentMetadata = {
@@ -298,7 +298,7 @@ async function runSearch(reset = true) {
     }
     const conditionSql = conditions.join(" AND ");
     const orderField = citeCol || titleCol || textCol;
-    const query = "SELECT * FROM '" + localName + "' WHERE " + conditionSql +
+    const query = "SELECT * FROM read_parquet('" + localName + "') WHERE " + conditionSql +
       " ORDER BY " + quoteIdentifier(orderField) +
       " LIMIT " + PAGE_SIZE + " OFFSET " + currentOffset;
 
