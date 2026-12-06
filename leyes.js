@@ -44,7 +44,12 @@ for (const [name, code] of STATES) {
   option.textContent = name;
   stateSelect.append(option);
 }
-stateSelect.value = "ca";
+const VALID_CORPORA = new Set(["statutes","constitutions","regulations","court_rules","ag_opinion","guidance"]);
+const initialParams = new URLSearchParams(window.location.search);
+const requestedState = (initialParams.get("state") || "ca").toLowerCase();
+stateSelect.value = STATES.some(([, code]) => code.toLowerCase() === requestedState) ? requestedState : "ca";
+const requestedCorpus = initialParams.get("corpus");
+if (requestedCorpus && VALID_CORPORA.has(requestedCorpus)) corpusSelect.value = requestedCorpus;
 
 function setStatus(message, kind = "info") {
   statusLine.textContent = message;
@@ -360,11 +365,12 @@ statusSelect.addEventListener("change", () => {
 (async function init() {
   const params = new URLSearchParams(window.location.search);
   const policeMode = params.get("topic") === "police";
+  const directStateView = params.has("state") || params.has("corpus");
   if (policeMode) queryInput.value = "police";
   try {
     await loadManifest();
     $("law-search-button").disabled = false;
-    if (policeMode) runSearch(true);
+    if (policeMode || directStateView) runSearch(true);
   } catch (error) {
     console.error(error);
     setStatus("No se pudo cargar el catálogo de documentos. " + (error?.message || String(error)) + " El lector necesita acceso al índice de datos para conocer qué archivos están disponibles.", "error");
