@@ -45,6 +45,21 @@
     .law-result-meta{border-top:1px solid #e9e5dd;background:#faf9f6;padding:12px 20px;color:#687688;font:11px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
     .law-result-meta a{color:#78572d;font-weight:700}
     .law-empty{background:#fffefa;border:1px dashed #c7ced5;padding:28px;border-radius:12px;color:#586779;text-align:center}
+
+    .coverage-panel{background:#fffefa;border:1px solid #e2ded4;border-radius:16px;padding:24px;margin:24px 0;box-shadow:0 18px 48px rgba(22,34,50,.05)}
+    .coverage-panel h2{font:700 24px Georgia,serif;margin:0 0 8px;color:#152234}
+    .coverage-intro{color:#627184;font-size:13px;margin:0 0 15px;line-height:1.6}
+    .coverage-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .coverage-summary span{background:#eef1f3;color:#425064;padding:7px 10px;border-radius:7px;font:11px monospace}
+    .coverage-scroll{overflow:auto;max-height:520px;border:1px solid #e4e8ec;border-radius:8px}
+    .coverage-table{width:100%;border-collapse:collapse;min-width:760px;font:12px Arial,sans-serif}
+    .coverage-table th{position:sticky;top:0;background:#152234;color:#fff;padding:11px 9px;text-align:left;z-index:1}
+    .coverage-table td{padding:7px 9px;border-bottom:1px solid #e8e9e7;color:#465365}
+    .coverage-table tr:nth-child(even){background:#f7f7f4}
+    .coverage-table td:first-child{font-weight:700;color:#152234;white-space:nowrap}
+    .coverage-cell{border:0;border-radius:5px;padding:6px 8px;background:#edf4ef;color:#315642;font:10px monospace;cursor:pointer}
+    .coverage-cell:hover{background:#dbe9df}
+    .coverage-missing{color:#a0a8b0;font:10px monospace}
     .law-bottom{margin-top:28px;padding:20px 22px;border-left:3px solid #c99b55;background:#f0eee8;color:#465365;font-size:13px;line-height:1.65}
     .law-bottom strong{color:#152234}
     .law-loading{display:inline-block;width:12px;height:12px;border:2px solid #d4d9df;border-top-color:#9d702f;border-radius:50%;animation:lawspin .75s linear infinite;vertical-align:-2px;margin-right:7px}
@@ -113,7 +128,19 @@
       <div class="law-state-line" id="law-state-line" role="status" aria-live="polite">Preparando el catálogo de documentos…</div>
     </section>
 
-    <div class="law-results-head">
+
+    <section class="coverage-panel" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">Cobertura de archivos por estado</h2>
+      <p class="coverage-intro">“Archivo disponible” significa que la edición consultada contiene un archivo para esa categoría. No significa que el texto esté completo ni que cada artículo esté vigente. Seleccioná una celda disponible para abrir su lector.</p>
+      <div id="law-coverage-summary" class="coverage-summary">Contando archivos por categoría…</div>
+      <div class="coverage-scroll">
+        <table class="coverage-table">
+          <thead><tr><th scope="col">Estado</th><th scope="col">Leyes</th><th scope="col">Constitución</th><th scope="col">Reglamentos</th><th scope="col">Tribunales</th><th scope="col">Opiniones AG</th><th scope="col">Guías</th></tr></thead>
+          <tbody id="law-coverage-body"></tbody>
+        </table>
+      </div>
+    </section>
+\n    <div class="law-results-head">
       <h2>Texto normativo</h2>
       <span id="law-results-count">Sin consulta todavía</span>
     </div>

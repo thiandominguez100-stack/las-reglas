@@ -1,4 +1,4 @@
-import * as duckdb from "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.33.1-dev128.0/+esm";
+import * as duckdb from "https://cdn.jsdelivr.net/npm/+duckdb/duckdb-wasm@1.31.0/+esm";
 
 const MANIFEST_URL = "https://oss-data-us.vaquill.ai/index.json";
 const PAGE_SIZE = 20;
@@ -87,7 +87,55 @@ function addTextElement(parent, tagName, className, text) {
   return node;
 }
 
-async function loadManifest() {
+
+const COVERAGE_CORPORA = [
+  ["statutes","Leyes"],["constitutions","Constitución"],["regulations","Reglamentos"],
+  ["court_rules","Tribunales"],["ag_opinion","Opiniones AG"],["guidance","Guías"]
+];
+
+function renderCoverage() {
+  const body = $("law-coverage-body");
+  const summary = $("law-coverage-summary");
+  if (!body || !summary || !manifest) return;
+  const fileNames = new Set(manifest.files.map(file => file.file));
+  body.replaceChildren();
+  const counts = new Map(COVERAGE_CORPORA.map(([key]) => [key, 0]));
+  for (const [name, code] of STATES) {
+    const row = document.createElement("tr");
+    const stateCell = document.createElement("td");
+    stateCell.textContent = name;
+    row.append(stateCell);
+    for (const [corpus, label] of COVERAGE_CORPORA) {
+      const cell = document.createElement("td");
+      const available = fileNames.has("us_" + code.toLowerCase() + "_" + corpus + ".parquet");
+      if (available) {
+        counts.set(corpus, counts.get(corpus) + 1);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "coverage-cell";
+        button.textContent = "Archivo";
+        button.title = "Hay un archivo para " + name + " · " + label + ". Esto no prueba que el corpus sea completo.";
+        button.dataset.state = code.toLowerCase();
+        button.dataset.corpus = corpus;
+        cell.append(button);
+      } else {
+        const missing = document.createElement("span");
+        missing.className = "coverage-missing";
+        missing.textContent = "Pendiente";
+        cell.append(missing);
+      }
+      row.append(cell);
+    }
+    body.append(row);
+  }
+  summary.replaceChildren();
+  for (const [corpus, label] of COVERAGE_CORPORA) {
+    const tag = document.createElement("span");
+    tag.textContent = label + ": " + counts.get(corpus) + "/50 con archivo";
+    summary.append(tag);
+  }
+}
+\nasync function loadManifest() {
   const response = await fetch(MANIFEST_URL, { cache: "no-store" });
   if (!response.ok) throw new Error("No se pudo leer el índice de datos (" + response.status + ").");
   manifest = await response.json();
@@ -310,7 +358,7 @@ statusSelect.addEventListener("change", () => {
 (async function init() {
   try {
     await loadManifest();
-    $("law-search-button").disabled = false;
+    $("law-search-button").disabled = false;\n    if (policeMode) runSearch(true);
   } catch (error) {
     console.error(error);
     setStatus("No se pudo cargar el catálogo de documentos. " + (error?.message || String(error)) + " El lector necesita acceso al índice de datos para conocer qué archivos están disponibles.", "error");
