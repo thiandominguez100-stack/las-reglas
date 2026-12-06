@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="Lector integrado de textos legales estatales de Estados Unidos. Busca por estado, cita o palabras y lee el texto de cada sección dentro de la página.">
+  <title>Textos íntegros por estado — Las Reglas</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .law-page{max-width:1160px;margin:0 auto;padding:44px 28px 90px}
+    .law-hero{background:#101c2c;color:#fffefa;padding:42px 44px;border-radius:18px;position:relative;overflow:hidden}
+    .law-hero:after{content:"§";position:absolute;right:38px;top:-74px;font:250px Georgia,serif;color:rgba(232,201,149,.09);pointer-events:none}
+    .law-hero .eyebrow{color:#e8c995;font:11px monospace;letter-spacing:.15em;text-transform:uppercase}
+    .law-hero h1{font:700 clamp(32px,5vw,55px)/1.08 Georgia,serif;margin:16px 0 13px;max-width:760px}
+    .law-hero h1 em{color:#e8c995;font-style:normal}
+    .law-hero p{color:#d6dce4;max-width:760px;margin:0;font-size:16px}
+    .law-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .law-meta span{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:7px 12px;color:#e8e1d3;font:11px monospace}
+    .law-panel{background:#fffefa;border:1px solid #e2ded4;border-radius:16px;padding:26px;margin:26px 0;box-shadow:0 18px 48px rgba(22,34,50,.07)}
+    .law-panel h2{font:700 24px Georgia,serif;margin:0 0 8px;color:#152234}
+    .law-panel-intro{margin:0 0 22px;color:#627184}
+    .law-fields{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;align-items:end}
+    .law-field label{display:block;font-size:12px;font-weight:700;color:#334255;margin:0 0 7px}
+    .law-field select,.law-field input{height:46px;width:100%;border:1px solid #d7dce2;border-radius:8px;background:#fff;color:#152234;padding:0 12px;font:14px Arial,sans-serif;min-width:0}
+    .law-search-row{display:flex;gap:10px;margin-top:15px}
+    .law-search-row input{flex:1;min-width:0;height:48px;border:1px solid #d7dce2;border-radius:8px;padding:0 14px;font:15px Arial,sans-serif}
+    .law-btn{border:0;border-radius:8px;background:#c99b55;color:#101c2c;font-weight:800;padding:0 19px;min-height:48px;cursor:pointer}
+    .law-btn:disabled{opacity:.45;cursor:not-allowed}
+    .law-btn.secondary{background:#e9edf1;color:#152234}
+    .law-state-line{margin-top:18px;padding:13px 15px;border-radius:8px;background:#f1f3f5;color:#415165;font-size:13px;line-height:1.55}
+    .law-state-line[data-kind="error"]{background:#fff0ee;color:#8c3028}
+    .law-state-line[data-kind="ok"]{background:#edf4ef;color:#315642}
+    .law-results-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:28px 0 13px}
+    .law-results-head h2{margin:0;font:700 26px Georgia,serif}
+    .law-results-head span{color:#657487;font:12px monospace}
+    .law-result{background:#fffefa;border:1px solid #e2ded4;border-radius:13px;margin:12px 0;overflow:hidden}
+    .law-result-head{padding:18px 20px 14px;border-bottom:1px solid #e9e5dd}
+    .law-result-cite{display:inline-block;font:11px monospace;letter-spacing:.04em;color:#8a6331;margin-bottom:7px}
+    .law-result h3{font:700 19px/1.3 Georgia,serif;color:#152234;margin:0}
+    .law-result-flags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+    .law-result-flags span{display:inline-block;background:#eff1f3;border-radius:30px;padding:4px 8px;color:#4d5a68;font:10px monospace}
+    .law-result-body{padding:18px 20px}
+    .law-result-text{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.72 Georgia,serif;color:#202c3a;margin:0}
+    .law-result-meta{border-top:1px solid #e9e5dd;background:#faf9f6;padding:12px 20px;color:#687688;font:11px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
+    .law-result-meta a{color:#78572d;font-weight:700}
+    .law-empty{background:#fffefa;border:1px dashed #c7ced5;padding:28px;border-radius:12px;color:#586779;text-align:center}
+    .law-bottom{margin-top:28px;padding:20px 22px;border-left:3px solid #c99b55;background:#f0eee8;color:#465365;font-size:13px;line-height:1.65}
+    .law-bottom strong{color:#152234}
+    .law-loading{display:inline-block;width:12px;height:12px;border:2px solid #d4d9df;border-top-color:#9d702f;border-radius:50%;animation:lawspin .75s linear infinite;vertical-align:-2px;margin-right:7px}
+    @keyframes lawspin{to{transform:rotate(360deg)}}
+    @media(max-width:800px){.law-fields{grid-template-columns:1fr 1fr}.law-field.query{grid-column:1/-1}.law-hero{padding:32px 24px}.law-page{padding:25px 16px 60px}}
+    @media(max-width:520px){.law-fields{grid-template-columns:1fr}.law-field.query{grid-column:auto}.law-panel{padding:19px}.law-search-row{flex-direction:column}.law-search-row button{width:100%}.law-results-head{align-items:flex-start;flex-direction:column}}
+  </style>
+  <script type="module" src="leyes.js"></script>
+</head>
+<body>
+  <div class="topline"><span>ARCHIVO JURÍDICO</span><span>ESTADOS UNIDOS · 50 ESTADOS</span><span>LECTOR DE TEXTOS</span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Las Reglas, inicio">
+      <span class="brand-mark">LR<span>§</span></span>
+      <span><strong>LAS REGLAS</strong><small>Biblioteca jurídica de Estados Unidos</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="nav-active" href="leyes.html">Textos íntegros</a>
+      <a href="index.html#estados">Los 50 estados</a>
+      <a href="policia.html">Normas policiales</a>
+      <a href="index.html#metodo">Metodología</a>
+    </nav>
+    <a class="header-link" href="index.html">Inicio <span>←</span></a>
+  </header>
+
+  <main class="law-page">
+    <section class="law-hero">
+      <div class="eyebrow">ARCHIVO LEGAL · CONSULTA EN LA MISMA PÁGINA</div>
+      <h1>Leé la norma.<br><em>No solo el enlace.</em></h1>
+      <p>Seleccioná una jurisdicción y un cuerpo normativo. El lector busca secciones y muestra su texto original completo, con cita, estado registrado y referencia al organismo que lo publicó.</p>
+      <div class="law-meta"><span>50 ESTADOS EN EL SELECTOR</span><span>IDIOMA ORIGINAL DEL TEXTO: INGLÉS</span><span>EDICIÓN DE DATOS: 30 SEP 2026</span></div>
+    </section>
+
+    <section class="law-panel" aria-labelledby="law-search-title">
+      <h2 id="law-search-title">Explorar las normas estatales</h2>
+      <p class="law-panel-intro">La consulta se ejecuta en tu navegador sobre el archivo del estado seleccionado. No abre una página externa para sustituir el contenido.</p>
+      <div class="law-fields">
+        <div class="law-field">
+          <label for="law-state">Estado</label>
+          <select id="law-state"></select>
+        </div>
+        <div class="law-field">
+          <label for="law-corpus">Tipo de documento</label>
+          <select id="law-corpus">
+            <option value="statutes">Códigos y leyes estatales</option>
+            <option value="constitutions">Constitución estatal</option>
+            <option value="regulations">Reglamentos administrativos</option>
+            <option value="court_rules">Reglas de tribunales</option>
+            <option value="ag_opinion">Opiniones del Attorney General</option>
+            <option value="guidance">Guías y directrices de agencias</option>
+          </select>
+        </div>
+        <div class="law-field">
+          <label for="law-status">Vigencia registrada</label>
+          <select id="law-status">
+            <option value="all">Mostrar todos los registros</option>
+            <option value="current">Solo marcados como en vigor</option>
+          </select>
+        </div>
+      </div>
+      <div class="law-search-row">
+        <input id="law-query" type="search" placeholder="Buscar por palabras, título o cita jurídica…" autocomplete="off">
+        <button class="law-btn" id="law-search-button" type="button">Buscar texto</button>
+        <button class="law-btn secondary" id="law-all-button" type="button">Ver índice</button>
+      </div>
+      <div class="law-state-line" id="law-state-line" role="status" aria-live="polite">Preparando el catálogo de documentos…</div>
+    </section>
+
+    <div class="law-results-head">
+      <h2>Texto normativo</h2>
+      <span id="law-results-count">Sin consulta todavía</span>
+    </div>
+    <section id="law-results" aria-live="polite">
+      <div class="law-empty">Elegí un estado y pulsá “Ver índice” para cargar sus primeras disposiciones.</div>
+    </section>
+    <div class="law-search-row" style="justify-content:center">
+      <button class="law-btn secondary" id="law-next-button" type="button" hidden>Ver las siguientes 20 secciones</button>
+    </div>
+
+    <aside class="law-bottom">
+      <strong>Alcance y precisión.</strong> Este lector no declara que todo el derecho de los 50 estados esté completo. La base de datos de origen reconoce diferencias de cobertura: algunas clases de documentos faltan en determinados estados y ciertos códigos tienen partes pendientes. Cuando no exista un archivo, la página lo indicará en vez de inventar una norma. Los textos se muestran en inglés, tal como fueron recopilados; la fecha del conjunto no garantiza que cada disposición siga vigente hoy. Las ordenanzas de condados y municipios requieren una recopilación separada y tampoco se consideran cubiertas por este lector.
+    </aside>
+    <aside class="law-bottom">
+      <strong>Procedencia del contenido.</strong> Open US Law, versión v2026.09.1, corte de datos 30-09-2026, compilación CC BY-NC 4.0. Cada registro conserva el identificador y la fuente de gobierno disponible. El contenido se presenta dentro de Las Reglas; el archivo de datos se consulta bajo demanda para no incorporar varios gigabytes al repositorio estático.
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">LR<span>§</span></span><span><strong>LAS REGLAS</strong><small>Biblioteca jurídica de Estados Unidos</small></span></a>
+    <div class="footer-meta"><span>Texto original · Referencia legal · Procedencia</span><span><a href="index.html">Volver al índice</a></span></div>
+  </footer>
+</body>
+</html>

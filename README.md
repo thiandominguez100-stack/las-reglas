@@ -1,31 +1,33 @@
-# Las Reglas — normativa policial de Estados Unidos
+# Las Reglas — biblioteca jurídica de Estados Unidos
 
-Página estática en español: `policia.html`.
+Sitio estático publicado con GitHub Pages. El proyecto está centrado en textos jurídicos de Estados Unidos, con navegación para los 50 estados y una sección específica de normativa policial.
 
-## Corrección de alcance
+## Lectura de textos normativos
 
-Las fichas policiales ya no consisten en enlaces a páginas externas como sustituto del contenido. Cada estado tiene una ficha con texto escrito dentro del sitio: autoridad certificadora, leyes y reglamentos principales, ingreso y habilitación, formación continua, disciplina y registros/transparencia.
+- `leyes.html` y `leyes.js`: lector integrado de textos estatales. Permite seleccionar jurisdicción y corpus, buscar por palabras o citas, y leer el texto normativo original dentro de la página.
+- `policia.html` y `policia.js`: fichas comparativas de estándares profesionales policiales por estado. **No son** una transcripción completa de todas las leyes que regulan a la policía.
+- `index.html` y `app.js`: índice general de jurisdicciones y fuentes.
 
-## Alcance jurídico
+## Procedencia y estado de la recopilación
 
-El compendio cubre el marco estatal de certificación y estándares profesionales de los 50 estados. Incluye referencias a estatutos y reglamentos identificables, junto con un resumen comparativo de capacitación y publicidad disciplinaria.
+El lector usa el conjunto público **Open US Law**, edición `v2026.09.1`, snapshot de 2026-09-30. Contiene archivos Parquet normalizados con secciones, citas, textos, estados de vigencia cuando están disponibles, notas de actualidad y URL de procedencia gubernamental. El conjunto de datos está publicado bajo **CC BY-NC 4.0**; este proyecto lo atribuye en el lector. Se usa exclusivamente con fines no comerciales.
 
-No afirma reproducir literalmente todos los capítulos de cada código ni todos los manuales internos de cada policía estatal, sheriff o departamento municipal. Esos documentos varían por agencia, condado y ciudad. Tampoco reemplaza las publicaciones oficiales ni asesoramiento jurídico. La vigencia debe confirmarse en el texto oficial, especialmente para normas con fecha de entrada en vigor futura.
+El archivo combinado publicado por el proveedor ocupa aproximadamente 6.9 GB. Por eso el sitio no intenta copiar ese archivo completo al repositorio Git ni al paquete de GitHub Pages. El navegador lee bajo demanda el archivo del estado y categoría seleccionados y presenta el texto en la propia página. La web no redirige al usuario a una base externa para leer cada disposición: el texto se muestra en Las Reglas. El almacén de datos sí sigue siendo un servicio externo, por lo que se requiere conexión a internet.
 
-## Atribución
+## Limitaciones que deben permanecer visibles
 
-Parte de la matriz de certificación, descertificación, reporte nacional y capacitación fue adaptada al español desde United States Council for Law & Investigation, “Officer Ledger: peace officer certification and decertification law by state”, edición 1, fuentes revisadas el 19 de octubre de 2026 y páginas estatales compiladas el 25 de noviembre de 2026. La publicación declara licencia CC BY 4.0. USCLI es una asociación independiente, no un organismo gubernamental. El texto de las fichas es una síntesis redactada para este proyecto.
+La fuente declara diferencias de cobertura entre estados y categorías; no todos tienen reglamentos administrativos, reglas judiciales u opiniones del Attorney General en el mismo conjunto. Algunos códigos también tienen lagunas declaradas. Un snapshot no garantiza que una sección siga vigente hoy. El lector debe mostrar los textos tal como están recopilados y mantener su cita, estado registrado, nota de actualización y fuente oficial de origen.
 
-## Archivos principales
-
-- `index.html`: portada e índice general.
-- `policia.html`: compendio legible por personas.
-- `policia.js`: los 50 expedientes estatales en texto.
-- `styles.css`: estilo visual.
+No afirmar que el proyecto contiene **todas** las leyes hasta que se hayan cotejado e importado: constituciones, códigos estatales completos, leyes de sesión, reglamentos administrativos de cada agencia, reglas judiciales, decisiones relevantes, y ordenanzas de cada condado y municipio. Las ordenanzas locales son una recopilación separada y no están cubiertas por este lector.
 
 ## Publicación
 
-GitHub Pages publica el sitio en:
+GitHub Pages:
 https://thiandominguez100-stack.github.io/las-reglas/
 
-El workflow de publicación se encuentra en `.github/workflows/deploy.yml`.
+Workflow de publicación:
+`.github/workflows/deploy.yml`
+
+## Atribución
+
+Open US Law, Vaquill-AI, versión `v2026.09.1`, snapshot de 2026-09-30, conjunto de datos CC BY-NC 4.0. Los textos normativos originales se atribuyen a sus organismos gubernamentales publicadores cuando el registro contiene esa procedencia. DuckDB-Wasm se distribuye bajo MIT y se carga desde jsDelivr.
