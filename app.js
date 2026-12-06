@@ -11,6 +11,7 @@ const empty = document.getElementById("empty-state");
 function stateCard([name,abbr,area,slug]) {
   const legal = `https://www.law.cornell.edu/states/${slug}`;
   const rules = `https://www.law.cornell.edu/regulations/${slug}`;
+  const police = `policia.html#${slug}`;
   return `
     <article class="state-card" data-name="${name.toLowerCase()}" data-abbr="${abbr.toLowerCase()}" data-region="${area}">
       <div class="state-top"><span class="state-abbr">${abbr}</span><span class="state-region">${area.toUpperCase()}</span></div>
@@ -19,6 +20,7 @@ function stateCard([name,abbr,area,slug]) {
       <div class="state-links">
         <a href="${legal}" target="_blank" rel="noopener" aria-label="Fuentes jurídicas de ${name}">Fuentes jurídicas ↗</a>
         <a href="${rules}" target="_blank" rel="noopener" aria-label="Reglamentos administrativos de ${name}">Reglamentos ↗</a>
+        <a href="${police}" aria-label="Normas policiales de ${name}">Policía ↗</a>
       </div>
     </article>`;
 }
