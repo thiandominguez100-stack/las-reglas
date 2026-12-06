@@ -45,3 +45,18 @@ Dirección prevista del sitio una vez habilitado Pages: https://thiandominguez10
 No requiere framework ni dependencias. Abrí `index.html` en un navegador o publicá los archivos como sitio estático.
 
 Última revisión del índice de fuentes: 2026-12-06.
+
+
+## Sección de estándares policiales
+
+La página `policia.html` contiene un directorio para los 50 estados con enlaces a la autoridad estatal de estándares, certificación o formación policial (POST o equivalente), más enlaces a materiales jurídicos estatales y reglas administrativas.
+
+La sección cubre fuentes sobre ingreso, certificación, formación profesional, conducta, supervisión, disciplina, mecanismos de revisión y responsabilidad pública. No es un manual operativo policial. Los cuerpos estatales, oficinas de sheriff y departamentos municipales tienen políticas internas separadas; el sitio solo remite a los portales oficiales y a directorios de leyes.
+
+Referencias federales:
+- [Constitution Annotated](https://constitution.congress.gov/)
+- [42 U.S.C. § 1983](https://uscode.house.gov/us/usc/119-124/t42/s1983/)
+- [34 U.S.C. § 12601 — Conduct of Law Enforcement Agencies](https://www.justice.gov/crt/conduct-law-enforcement-agencies)
+- [DOJ — Law Enforcement Misconduct](https://www.justice.gov/crt/law-enforcement-misconduct)
+
+Los portales estatales POST se localizaron mediante el directorio de fuentes de USCLI y se contrastaron con las páginas estatales disponibles; Minnesota y New Hampshire se comprobaron mediante fuentes oficiales propias. USCLI es un directorio independiente, no una agencia gubernamental. Verificá siempre vigencia, autenticidad y fecha de actualización directamente con cada autoridad.
