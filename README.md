@@ -5,16 +5,26 @@ Sitio estático en español para localizar fuentes jurídicas federales y estata
 ## Qué incluye
 
 - Fuentes federales: Constitución, United States Code, Code of Federal Regulations, Federal Register, leyes públicas, Congreso y tribunales federales.
-- Fichas de los 50 estados con enlaces a los materiales jurídicos reunidos por Cornell Legal Information Institute (LII).
-- Acceso a la colección de reglamentos administrativos de cada estado.
+- Fichas individuales de los 50 estados.
+- Acceso a constituciones, códigos, legislaturas, tribunales, agencias y reglamentos estatales mediante los directorios de Cornell Legal Information Institute (LII).
 - Recursos para localizar ordenanzas de condados y municipios.
-- Buscador y filtro por región.
+- Buscador por nombre/abreviatura y filtro por región.
 
-## Importante: alcance documental
+## Alcance documental: lectura obligatoria
 
-Este sitio es un **índice de fuentes**. No copia ni aloja el texto íntegro de todas las leyes y reglamentos estadounidenses. El corpus legal está distribuido entre el Gobierno federal, 50 gobiernos estatales, condados, ciudades, municipios y distritos especiales. Las ordenanzas locales no están reunidas en una única base nacional completa.
+Este sitio es un **índice de fuentes jurídicas**, no una reproducción integral de todas las leyes estadounidenses. No copia ni aloja el texto completo de todos los estatutos, reglamentos, decisiones judiciales y ordenanzas. El corpus está distribuido entre el Gobierno federal, 50 gobiernos estatales, condados, ciudades, municipios y distritos especiales.
 
-Las páginas de Cornell LII son directorios/colecciones de investigación y no reemplazan la fuente oficial. Para una cita o decisión jurídica, hay que comprobar el documento en el órgano emisor, su fecha de vigencia, sus enmiendas y si la publicación en línea es oficial o autenticada.
+Las páginas de Cornell LII son directorios y colecciones de investigación; no reemplazan la publicación oficial. Para una cita o decisión jurídica, comprobá el documento en el órgano emisor, su fecha de vigencia, sus enmiendas y si la publicación en línea es oficial o autenticada. La cobertura de las plataformas de códigos municipales es parcial.
+
+## Publicación con GitHub Pages
+
+El repositorio incluye un workflow de GitHub Actions en `.github/workflows/deploy.yml`.
+
+1. Abrí **Settings → Pages** en este repositorio.
+2. En **Build and deployment → Source**, seleccioná **GitHub Actions**.
+3. Abrí la pestaña **Actions** y ejecutá o volvé a ejecutar **Deploy Las Reglas to GitHub Pages**.
+
+Dirección prevista del sitio una vez habilitado Pages: https://thiandominguez100-stack.github.io/las-reglas/
 
 ## Fuentes principales
 
@@ -32,6 +42,6 @@ Las páginas de Cornell LII son directorios/colecciones de investigación y no r
 
 ## Desarrollo local
 
-No requiere framework ni dependencias. Abrir `index.html` en un navegador o publicar los archivos como sitio estático.
+No requiere framework ni dependencias. Abrí `index.html` en un navegador o publicá los archivos como sitio estático.
 
-Última revisión del índice: 2026-12-06.
+Última revisión del índice de fuentes: 2026-12-06.
